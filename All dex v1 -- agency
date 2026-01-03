@@ -1,0 +1,187 @@
+
+local player = game.Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "DexPackGUI"
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local main = Instance.new("Frame")
+main.Size = UDim2.new(0, 400, 0, 300)
+main.Position = UDim2.new(0.5, -200, 0.5, -150)
+main.BackgroundColor3 = Color3.fromRGB(30,30,30) -- preto claro
+main.BorderSizePixel = 0
+main.Parent = gui
+
+Instance.new("UICorner", main).CornerRadius = UDim.new(0,6)
+
+local topBar = Instance.new("Frame")
+topBar.Size = UDim2.new(1, 0, 0, 45)
+topBar.BackgroundColor3 = Color3.fromRGB(25,25,25)
+topBar.BorderSizePixel = 0
+topBar.Parent = main
+
+Instance.new("UICorner", topBar).CornerRadius = UDim.new(0,6)
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -10, 1, 0)
+title.Position = UDim2.new(0, 10, 0, 0)
+title.BackgroundTransparency = 1
+title.Text = "Dex pack scripts"
+title.Font = Enum.Font.GothamBold
+title.TextSize = 20
+title.TextColor3 = Color3.fromRGB(255,255,255)
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = topBar
+
+local scroll = Instance.new("ScrollingFrame")
+scroll.Size = UDim2.new(1, -16, 1, -60)
+scroll.Position = UDim2.new(0, 8, 0, 52)
+scroll.CanvasSize = UDim2.new(0,0,0,0)
+scroll.ScrollBarImageTransparency = 0.4
+scroll.BackgroundTransparency = 1
+scroll.Parent = main
+
+local layout = Instance.new("UIListLayout")
+layout.Padding = UDim.new(0, 6)
+layout.Parent = scroll
+
+layout:GetPropertyChangedSignal("AbsoluteContentSize"):Connect(function()
+	scroll.CanvasSize = UDim2.new(0,0,0,layout.AbsoluteContentSize.Y + 8)
+end)
+
+_G.createScriptButton = function(nome, callback)
+	local btn = Instance.new("TextButton")
+	btn.Size = UDim2.new(1, 0, 0, 38)
+	btn.BackgroundColor3 = Color3.fromRGB(40,40,40)
+	btn.Text = nome
+	btn.Font = Enum.Font.Gotham
+	btn.TextSize = 15
+	btn.TextColor3 = Color3.fromRGB(230,230,230)
+	btn.BorderSizePixel = 0
+	btn.AutoButtonColor = false
+	btn.Parent = scroll
+
+	Instance.new("UICorner", btn).CornerRadius = UDim.new(0,4)
+
+	btn.MouseEnter:Connect(function()
+		btn.BackgroundColor3 = Color3.fromRGB(55,55,55)
+	end)
+
+	btn.MouseLeave:Connect(function()
+		btn.BackgroundColor3 = Color3.fromRGB(40,40,40)
+	end)
+
+	btn.MouseButton1Click:Connect(function()
+		pcall(callback)
+	end)
+end
+
+do
+	local UIS = game:GetService("UserInputService")
+	local dragging, dragStart, startPos
+
+	topBar.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1
+		or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = true
+			dragStart = input.Position
+			startPos = main.Position
+		end
+	end)
+
+	UIS.InputChanged:Connect(function(input)
+		if dragging and (input.UserInputType == Enum.UserInputType.MouseMovement
+		or input.UserInputType == Enum.UserInputType.Touch) then
+			local delta = input.Position - dragStart
+			main.Position = UDim2.new(
+				startPos.X.Scale,
+				startPos.X.Offset + delta.X,
+				startPos.Y.Scale,
+				startPos.Y.Offset + delta.Y
+			)
+		end
+	end)
+
+	UIS.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1
+		or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = false
+		end
+	end)
+end
+
+_G.createScriptButton("Dark Dex V3 (Bypassed)", function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/Babyhamsta/RBLX_Scripts/main/Universal/BypassedDarkDexV3.lua",true))()
+end)
+
+_G.createScriptButton("Dex Explorer (WRD)", function()
+	loadstring(game:HttpGet("https://cdn.wearedevs.net/scripts/Dex%20Explorer.txt"))()
+end)
+
+_G.createScriptButton("Dark Dex V4", function()
+	loadstring(game:HttpGet("https://gist.githubusercontent.com/DinosaurXxX/b757fe011e7e600c0873f967fe427dc2/raw/ee5324771f017073fc30e640323ac2a9b3bfc550/dark%2520dex%2520v4"))()
+end)
+
+_G.createScriptButton("Dex Script 2", function()
+	loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Dex-script-2-31537"))()
+end)
+
+_G.createScriptButton("Dark Dex (RawScripts)", function()
+	loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Dark-Dex-43003"))()
+end)
+
+_G.createScriptButton("Dex Notepad", function()
+	loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Dex-Notepad-61749"))()
+end)
+
+_G.createScriptButton("Dex Plus Plus", function()
+	loadstring(game:HttpGet("https://github.com/AZYsGithub/DexPlusPlus/releases/latest/download/out.lua"))()
+end)
+
+_G.createScriptButton("dex agent", function()
+	local gui,_ = loadstring(game:HttpGet("https://pastefy.app/UHbVYKRd/raw"))()
+gui.Parent = gethui()
+end)
+
+_G.createScriptButton("infinity ylied", function()
+	loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()
+end)
+
+_G.createScriptButton("templeOS painel", function()
+	loadstring(game:HttpGet("https://pastefy.app/wfR7mqp3/raw"))()
+end)
+
+_G.createScriptButton("dex honey v1", function()
+	loadstring(game:HttpGet("https://pastefy.app/Nk1lefZ2/raw"))()
+end)
+
+_G.createScriptButton("normal dex v2", function()
+	loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Dex-Explorer-DPP-73687"))()
+end)
+
+_G.createScriptButton("dex ssp v1", function()	
+loadstring(game:HttpGet("https://pastefy.app/XHqVeb0d/raw"))()
+end)
+
+_G.createScriptButton("dex honey v2", function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/enzimhodograu123-dot/Dex-honey/refs/heads/main/App%20script"))()
+end)
+
+_G.createScriptButton("infinity ylied ss", function()
+	loadstring(game:HttpGet("https://raw.githubusercontent.com/enzimhodograu123-dot/Infinite-yield/refs/heads/main/SS"))()
+end)
+
+_G.createScriptButton("dex ssp v2", function()
+	getgenv().RemoveCredits=false
+loadstring(game:HttpGet("https://pastefy.app/8csbezXs/raw"))()
+end)
+
+_G.createScriptButton("dex agent", function()
+	local gui,_ = loadstring(game:HttpGet("https://pastefy.app/UHbVYKRd/raw"))()
+gui.Parent = gethui()
+end)
+
+_G.createScriptButton("dex Notepad/script viewer", function()
+	loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-Dex-Script-Viewer-FIXED-56778"))()
+end)
